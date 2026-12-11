@@ -9,3 +9,8 @@
 .footer{padding:25px 0;border-top:1px solid var(--line);background:#051323}.footer-inner{display:flex;justify-content:space-between;gap:16px;align-items:center;color:#aab8c9;font-size:11px;line-height:1.5}.footer-inner span:first-child{letter-spacing:.14em;font-weight:700;color:#c3ad7d}
 @media(max-width:640px){.header-inner{min-height:76px}.logo-link img{width:min(190px,58vw)}.header-back{font-size:12px}.success-area{min-height:calc(100svh - 152px);padding:50px 0 65px}.success-card{padding:48px 23px 36px;border-radius:20px}.status-icon{width:76px;height:76px;margin-bottom:27px}.eyebrow{font-size:10px;letter-spacing:.17em}h1{font-size:clamp(39px,9vw,54px)}.intro{font-size:17px}.details{font-size:15px;line-height:1.7}.primary-button{width:100%;max-width:320px}.footer-inner{flex-direction:column;align-items:flex-start;font-size:10px}.halo-one{width:500px;height:500px}.halo-two{width:680px;height:680px}}
 @media(max-width:360px){.container{width:calc(100% - 28px)}.header-back span{display:none}.success-card{padding-inline:19px}.details{font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.header-back,.primary-button{transition:none}.primary-button:hover{transform:none}}
+
+.footer-legal-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.footer-legal-links a{color:#dfc48d;text-decoration:underline;text-underline-offset:3px}.footer-legal-links span{color:#aab8c9;font-size:13px}
+
+/* AUDITOR P2: footer informativo mobile */
+.footer-inner{flex-wrap:wrap}.footer-legal-links a{font-size:12px;line-height:1.5}.footer-inner>span:first-child{letter-spacing:.045em;font-size:11px;max-width:430px}

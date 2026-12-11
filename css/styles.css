@@ -90,3 +90,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .nav{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.skip-link{scroll-behavior:auto}}
+
+
+/* Auditor: identificação institucional e canais oficiais (dez/2026) */
+#sobre-auditor{scroll-margin-top:110px}
+.institutional-section{background:#0b2035;border-top:1px solid rgba(198,165,99,.16);border-bottom:1px solid rgba(198,165,99,.16)}
+.institutional-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:clamp(22px,5vw,70px);align-items:center}
+.institutional-grid h2{font-family:Georgia,serif;font-size:clamp(31px,3vw,46px);line-height:1.16;letter-spacing:-.025em;max-width:700px;margin:10px 0 20px;color:#fff}
+.institutional-grid p{color:#cbd4dc;font-size:16px;line-height:1.8;max-width:760px;margin:0 0 15px}
+.institutional-grid p strong{color:#fff}
+.institutional-disclaimer{border:1px solid #c6a56365;border-radius:20px;padding:clamp(22px,3vw,34px);background:#132d46}
+.institutional-disclaimer .institutional-eyebrow{display:block;font-size:11px;letter-spacing:.11em;color:#dbc28d;font-weight:700;margin-bottom:14px}
+.institutional-disclaimer h3{font-family:Georgia,serif;font-size:26px;line-height:1.2;color:#fff;margin:0 0 16px}
+.institutional-disclaimer p{font-size:15px;line-height:1.75;margin:0 0 20px}
+.institutional-disclaimer .text-link{font-size:14px;color:#f1dca4}
+.contact-direct{margin-top:26px;padding:18px 20px;border:1px solid #c6a56345;border-radius:14px;background:#0e2842;display:flex;flex-direction:column;gap:9px}
+.contact-direct h3{font-size:16px;margin:0 0 4px;color:#fff}
+.contact-direct a{color:#ead3a3;line-height:1.6;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.footer-verified{margin-top:28px;padding:32px 0 14px;border-top:1px solid #c6a56340;color:#d7e0e9}
+.footer-verified-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 52px}
+.footer-verified h2{font-family:Georgia,serif;font-size:23px;color:#fff;margin:0 0 16px}
+.footer-verified p,.footer-verified address{font-size:14px;line-height:1.8;font-style:normal;color:#bec9d5;margin:0 0 6px}
+.footer-verified strong{color:#f2f3f4;font-weight:600}
+.footer-verified a{color:#ead3a3;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.footer-verified-nav{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:22px;padding-top:19px;border-top:1px solid #ffffff15}
+.footer-verified-nav a{font-size:14px}
+.form-privacy{font-size:13px;line-height:1.65;color:#c1cfdb;margin:10px 0 0}
+.form-privacy a{color:#ead3a3;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.institutional-grid,.footer-verified-grid{grid-template-columns:1fr}.institutional-grid{gap:26px}.footer-verified{padding-top:25px}.footer-verified-nav{gap:12px 18px}.institutional-disclaimer{padding:24px}.institutional-grid h2{font-size:33px}}
+@media(max-width:390px){.footer-verified-nav{display:flex;flex-direction:column;align-items:flex-start}}
+
+/* AUDITOR P1 — provas qualitativas sem cifras pendentes de comprovação */
+.proof-strip.proof-qualitativa strong{font-size:clamp(19px,2.15vw,29px);letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center}
+.proof-strip.proof-qualitativa span{font-size:13px;line-height:1.5}
+.result-panel-qualitativo .result-row{padding:16px 0}
+.result-panel-qualitativo .result-row h3{margin:0 0 7px;line-height:1.4}
+.result-panel-qualitativo .result-row p{margin:0;color:#aabbd0;line-height:1.6;font-size:14px}
+.result-panel-qualitativo .result-note{margin-top:18px}
+@media(max-width:640px){.proof-strip.proof-qualitativa strong{font-size:24px}.proof-strip.proof-qualitativa>div{min-height:118px}}
+
+/* AUDITOR P2: canais oficiais em HTML visíveis sem formulário */
+.direct-contact{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:30px;padding:20px 22px;border:1px solid rgba(198,165,99,.36);border-radius:16px;background:rgba(198,165,99,.055)}
+.direct-contact span{font-size:13px;line-height:1.5;color:#c6d5e2}
+.direct-contact a{color:#f4d79d;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.direct-contact a:hover,.direct-contact a:focus-visible{color:white}
+.footer-verified{scroll-margin-top:108px}
+.footer-verified-grid{align-items:start}
+.footer-verified-nav a{display:inline-flex;align-items:center;min-height:34px}
+.footer-verified address{max-width:400px}
+@media(max-width:760px){.footer-verified{margin-top:18px}.footer-verified-grid{gap:24px}.footer-verified h2{font-size:21px}.direct-contact{margin-top:24px}}

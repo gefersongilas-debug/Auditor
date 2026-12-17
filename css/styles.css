@@ -139,3 +139,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .footer-verified-nav a{display:inline-flex;align-items:center;min-height:34px}
 .footer-verified address{max-width:400px}
 @media(max-width:760px){.footer-verified{margin-top:18px}.footer-verified-grid{gap:24px}.footer-verified h2{font-size:21px}.direct-contact{margin-top:24px}}
+
+/* V4: readily accessible contacts and privacy information. */
+.header-contact{background:#051323;border-bottom:1px solid #c6a56333}.header-contact-inner{display:flex;align-items:center;justify-content:flex-end;gap:8px 22px;flex-wrap:wrap;padding:7px 0;font-size:12px;line-height:1.4;color:#d1dbe6}.header-contact-inner span{margin-right:auto}.header-contact-inner a{color:#efd4a0;text-decoration:underline;overflow-wrap:anywhere}.hero-disclaimer{font-size:14px;line-height:1.6;color:#c9d4e2;margin:12px 0 16px}.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.form-note,.form-privacy{font-size:13px}.footer-verified-nav .privacy-settings{font-size:13px}.direct-contact a{overflow-wrap:anywhere}html{scroll-padding-top:140px}@media(max-width:640px){.header-contact-inner{justify-content:center;gap:4px 12px;font-size:11px}.header-contact-inner span{width:100%;margin:0;text-align:center}.header-contact-inner a{font-size:12px}.hero-disclaimer{font-size:13px}}

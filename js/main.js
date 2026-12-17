@@ -1,17 +1,17 @@
 
-const observer = new IntersectionObserver((entries)=>{
+const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries)=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
   });
-},{threshold:.14});
+},{threshold:.14}) : null;
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>observer?.observe(el));
 
 // Envio do formulário via função da Vercel, sem expor o webhook do Make no navegador.
 const form = document.getElementById('leadForm');
 const success = document.getElementById('successMsg');
 const submitButton = form?.querySelector('button[type="submit"]');
-const originalButtonText = submitButton?.textContent || 'Solicite um diagnóstico gratuito';
+const originalButtonText = submitButton?.textContent || 'Solicite uma avaliação inicial';
 let isSubmitting = false;
 // Máscara de telefone brasileiro com DDD: (00) 0000-0000 ou (00) 00000-0000.
 const phoneInput = form?.querySelector('input[name="telefone"]');
@@ -41,12 +41,12 @@ form?.addEventListener('submit', async (event) => {
   if (!form.reportValidity()) return;
 
   const data = Object.fromEntries(new FormData(form).entries());
-  const params = new URLSearchParams(window.location.search);
+  const params = window.auditorPrivacy?.allowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const payload = {
     ...data,
     origem: 'Landing Page Auditor Consultores',
-    url_pagina: window.location.href,
-    referrer: document.referrer || '',
+    url_pagina: window.location.origin + window.location.pathname,
+    referrer: window.auditorPrivacy?.allowed() && document.referrer ? new URL(document.referrer).origin : '',
     data_envio: new Date().toISOString(),
     utm_source: params.get('utm_source') || '',
     utm_medium: params.get('utm_medium') || '',
@@ -71,13 +71,13 @@ form?.addEventListener('submit', async (event) => {
       body: JSON.stringify(payload),
       signal: controller.signal
     });
-    if (!response.ok) throw new Error('O envio não foi confirmado.');
+    if (!response.ok || !(await response.json()).ok) throw new Error('O envio não foi confirmado.');
 
     // O GTM recebe o evento apenas após confirmação do servidor.
     document.dispatchEvent(new CustomEvent('auditor:lead-success'));
     window.setTimeout(() => window.location.assign('/obrigado/'), 450);
   } catch (error) {
-    console.error('Não foi possível enviar o formulário:', error);
+    console.error('Não foi possível confirmar o envio do formulário.');
     success.textContent = 'Não foi possível enviar sua solicitação. Tente novamente em instantes.';
     success.style.display = 'block';
     submitButton.disabled = false;
@@ -177,6 +177,7 @@ form?.addEventListener('submit', async (event) => {
 // Future CRM integration should dispatch this event only after a confirmed
 // successful server response. An attempted/blocked submit is NOT a conversion.
 document.addEventListener('auditor:lead-success', () => {
+  if (!window.auditorPrivacy?.allowed()) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event: 'lead_form_success',

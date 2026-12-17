@@ -1,2 +1,10 @@
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
 User-agent: *
 Allow: /
+
+Sitemap: https://lp.auditorconsultores.com.br/sitemap.xml

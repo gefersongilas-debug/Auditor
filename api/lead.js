@@ -1,6 +1,6 @@
 // Vercel serverless function. Configure MAKE_WEBHOOK_URL in the environment.
 const fields = ['nome','empresa','cargo','faturamento','regime','segmento','telefone','email','exporta','origem','url_pagina','referrer','data_envio','utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
-const allowed = new Set([...fields, 'website']);
+const allowed = new Set([...fields, 'website', 'measurement_consent']);
 const limits = {nome:120,empresa:160,telefone:15,email:254};
 const optionalCampaign = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
 module.exports = async function handler(req,res) {
@@ -27,7 +27,15 @@ module.exports = async function handler(req,res) {
   lead.origem='Landing Page Auditor Consultores';
   lead.url_pagina='https://lp.auditorconsultores.com.br/';
   lead.data_envio=new Date().toISOString();
-  if(!native){for(const k of optionalCampaign)lead[k]=(data[k]||'').trim().slice(0,256);try{const r=new URL(data.referrer||'');if(/^https?:$/.test(r.protocol))lead.referrer=r.origin;}catch{}}
+  if(!native && data.measurement_consent==='allow'){
+    for(const k of optionalCampaign){
+      const value=(data[k]||'').trim().slice(0,256);
+      // Do not forward obvious personal identifiers or arbitrary URL payloads.
+      const clickId=k==='gclid'||k==='fbclid';
+      if(clickId?/^[A-Za-z0-9_-]{1,256}$/.test(value):/^[\p{L}\p{N} _.,+\-~]{1,256}$/u.test(value)&&!/(?:\d[\s().+-]*){10,}/.test(value))lead[k]=value;
+    }
+    try{const r=new URL(data.referrer||'');if(/^https?:$/.test(r.protocol)&&!r.username&&!r.password)lead.referrer=r.origin;}catch{}
+  }
   let target;
   try{target=new URL(process.env.MAKE_WEBHOOK_URL||'');if(target.protocol!=='https:'||!/^hook\.[a-z0-9.-]+\.(?:make\.com|make\.celonis\.com|integromat\.com)$/.test(target.hostname)||target.username||target.password||target.port)throw Error();}catch{console.error('MAKE_WEBHOOK_URL ausente ou inválida.');return fail(503,'Serviço de envio temporariamente indisponível.');}
   try{

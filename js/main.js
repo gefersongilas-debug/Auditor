@@ -11,7 +11,7 @@ document.querySelectorAll('.reveal').forEach(el=>observer?.observe(el));
 const form = document.getElementById('leadForm');
 const success = document.getElementById('successMsg');
 const submitButton = form?.querySelector('button[type="submit"]');
-const originalButtonText = submitButton?.textContent || 'Solicite uma avaliação inicial';
+const originalButtonText = submitButton?.textContent || 'Solicitar avaliação inicial';
 let isSubmitting = false;
 // Máscara de telefone brasileiro com DDD: (00) 0000-0000 ou (00) 00000-0000.
 const phoneInput = form?.querySelector('input[name="telefone"]');
@@ -44,6 +44,7 @@ form?.addEventListener('submit', async (event) => {
   const params = window.auditorPrivacy?.allowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const payload = {
     ...data,
+    measurement_consent: window.auditorPrivacy?.allowed() ? 'allow' : 'deny',
     origem: 'Landing Page Auditor Consultores',
     url_pagina: window.location.origin + window.location.pathname,
     referrer: window.auditorPrivacy?.allowed() && document.referrer ? new URL(document.referrer).origin : '',
@@ -97,51 +98,12 @@ form?.addEventListener('submit', async (event) => {
  const watcher=new IntersectionObserver(entries=>{
   if(!entries.some(entry=>entry.isIntersecting))return;
   watcher.disconnect();section.classList.add('proof-play');
-  section.querySelectorAll('[data-count]').forEach((el,index)=>{
-   const target=Number(el.dataset.count),finalText=el.textContent;
-   const duration=1400,delay=index*120;let start;
-   function tick(now){
-    if(reduced.matches){el.textContent=finalText;return;}
-    if(start===undefined)start=now+delay;
-    const progress=Math.min(1,Math.max(0,(now-start)/duration));
-    const value=target*(1-Math.pow(1-progress,3));
-    const formatted=target===1?value.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}):String(Math.floor(value));
-    el.textContent=progress===1?finalText:el.dataset.prefix+formatted+el.dataset.suffix;
-    if(progress<1)requestAnimationFrame(tick);
-   }
-   requestAnimationFrame(tick);
-  });
  },{threshold:.25});watcher.observe(section);
 })();
 
 
 
-(()=>{
- const cards=document.querySelectorAll('.cases-grid .case-card');
- if(!cards.length||!('IntersectionObserver' in window))return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- if(reduced.matches)return;
- const observer=new IntersectionObserver(entries=>{
-  entries.filter(entry=>entry.isIntersecting).forEach((entry,index)=>{
-   const card=entry.target;observer.unobserve(card);
-   const delay=index*120;card.style.animationDelay=delay+'ms';card.classList.add('case-enter');
-   const el=card.querySelector('[data-case-count]');if(!el)return;
-   const target=Number(el.dataset.caseCount),decimals=Number(el.dataset.caseDecimals),finalText=el.textContent;let start;
-   function tick(now){
-    if(reduced.matches){el.textContent=finalText;return;}
-    if(start===undefined)start=now+delay;
-    const progress=Math.min(1,Math.max(0,(now-start)/1400));
-    const value=target*(1-Math.pow(1-progress,3));
-    el.textContent=progress===1?finalText:(decimals?value:Math.floor(value)).toLocaleString('pt-BR',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
-    if(progress<1)requestAnimationFrame(tick);
-   }
-   requestAnimationFrame(tick);
-  });
- },{threshold:.25});cards.forEach(card=>observer.observe(card));
-})();
-
-
-(()=>{const section=document.querySelector('#cases');if(!section||!('IntersectionObserver' in window))return;const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches)return;const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();section.classList.add('play-results');const start=performance.now(),numbers=[...section.querySelectorAll('[data-result]')];function tick(now){const p=reduce.matches?1:Math.min(1,(now-start)/1500);numbers.forEach(el=>{el.textContent=Math.round(Number(el.dataset.result)*(1-Math.pow(1-p,3))).toLocaleString('pt-BR')});if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)},{threshold:.2});observer.observe(section)})();
+(()=>{const section=document.querySelector('#cases');if(!section||!('IntersectionObserver' in window))return;const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches)return;const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();section.classList.add('play-results')},{threshold:.2});observer.observe(section)})();
 
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches||!('IntersectionObserver' in window))return;const progress=document.createElement('div');progress.id='reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);let queued=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max?Math.min(1,scrollY/max):0)+')';queued=false};addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();const active=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('motion-on',e.isIntersecting&&!reduce.matches)),{threshold:.12});document.querySelectorAll('#cases,.people-visual,.risk-visual').forEach(el=>active.observe(el));const entrance=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;entrance.unobserve(e.target);if(reduce.matches||!e.target.animate)return;const siblings=[...e.target.parentElement.children];const delay=Math.min(siblings.indexOf(e.target)%4,3)*95;e.target.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0)'}],{duration:850,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}),{threshold:.1});document.querySelectorAll('.hero-copy,.people-visual,.reason-head,.reason-card,.aud-card,.mini-card,.step,.sector-list>div,.result-copy,.result-panel,.contact-copy,.lead-form,.urgency-inner').forEach(el=>entrance.observe(el));reduce.addEventListener('change',()=>{if(reduce.matches){document.querySelectorAll('.motion-on').forEach(el=>el.classList.remove('motion-on'));document.getAnimations().forEach(a=>a.cancel())}})})();
 
